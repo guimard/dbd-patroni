@@ -24,7 +24,42 @@ jobs:
           cpanm --notest DBI DBD::Pg LWP::UserAgent JSON Test::More
 
       - name: Run unit tests
-        run: prove -v -Ilib t/01-basic.t
+        run: prove -v -Ilib t/
+
+  live-pg-tests:
+    runs-on: ubuntu-latest
+    name: Live PostgreSQL Tests
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Perl
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.38'
+
+      - name: Install dependencies
+        run: |
+          cpanm --notest DBI DBD::Pg LWP::UserAgent JSON Test::More
+
+      - name: Run transaction/failover tests against PostgreSQL
+        env:
+          DBD_PATRONI_TEST_PG_URL: postgres://postgres@localhost:5432/postgres
+          DBD_PATRONI_TEST_ROUNDS: '50'
+        run: prove -v -Ilib t/08-txn-failover-live.t
 
   integration-tests:
     runs-on: ubuntu-latest
