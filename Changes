@@ -1,5 +1,10 @@
 Revision history for DBD-Patroni
 
+0.05  2026-12-24
+    - Declare $VERSION in DBD::Patroni::dr, ::db and ::st: without it, PAUSE
+      refused to index 0.04 (these packages were indexed as 0.02). No
+      functional change.
+
 0.04  2026-11-29
     - Add SSL options for Patroni REST API connections:
       - patroni_ssl_verify: enable/disable SSL certificate verification

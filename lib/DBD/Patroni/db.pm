@@ -17,6 +17,7 @@ use DBD::Patroni;
 use Scalar::Util qw(refaddr);
 use Carp         ();
 
+our $VERSION       = '0.05';
 our $imp_data_size = 0;
 
 # Distinct connections held by $dbh (the replica one may be the leader one)

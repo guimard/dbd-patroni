@@ -15,6 +15,7 @@ use warnings;
 use DBI;
 use DBD::Patroni;
 
+our $VERSION       = '0.05';
 our $imp_data_size = 0;
 
 sub connect {

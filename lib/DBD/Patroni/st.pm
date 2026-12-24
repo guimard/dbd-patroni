@@ -15,6 +15,7 @@ use warnings;
 use DBD::Patroni;
 use Scalar::Util qw(refaddr);
 
+our $VERSION       = '0.05';
 our $imp_data_size = 0;
 
 sub execute {

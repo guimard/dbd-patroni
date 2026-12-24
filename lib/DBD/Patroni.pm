@@ -15,7 +15,7 @@ package DBD::Patroni;
 use DBI;
 require DBD::Pg;
 
-our $VERSION = '0.04';
+our $VERSION = '0.05';
 our $drh     = undef;    # Driver handle
 our $err     = 0;        # DBI error code
 our $errstr  = '';       # DBI error string
